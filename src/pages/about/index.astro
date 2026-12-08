@@ -12,7 +12,7 @@ const base=rawBase.endsWith("/")?rawBase:rawBase+"/";
     <h1>Joseph<br />NAKORE<span style="color:var(--volt)">.</span></h1>
     <p class="lead">{site.intro}</p>
   </div></header>
-  <section class="container section-pad split-story">
+  <section id="skills" class="container section-pad split-story">
     <div class="story-side"><p class="mono-kicker">01 / MINDSET</p><h2>Comprendre avant d'agir.</h2><p>Ce portfolio documente ma progression, y compris les limites de mes expériences. Je vise un profil capable de relier sécurité offensive, visibilité défensive et ingénierie de solutions.</p></div>
     <div class="skill-list">{site.capabilities.map((c,i)=><article class="skill-row"><span class="skill-number">{String(i+1).padStart(2,"0")}</span><div><h3>{c.title}</h3><p>{c.description}</p><div class="skill-tags">{c.tools.map(t=><span>{t}</span>)}</div></div></article>)}</div>
   </section>

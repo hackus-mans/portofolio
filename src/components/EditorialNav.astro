@@ -6,7 +6,7 @@ const items=[
  {name:"Accueil",href:base},
  {name:"Projets",href:base+"projects/"},
  {name:"CTF",href:base+"ctf/"},
- {name:"Home Lab",href:base+"homelab/"},
+ {name:"Journal",href:base+"journal/"},
  {name:"Writeups",href:base+"writeups/"},
  {name:"Certifications",href:base+"certifications/"},
  {name:"À propos",href:base+"about/"},
@@ -17,7 +17,7 @@ const active=(link:string)=>link===base?current===base:current.startsWith(link);
 <header class="ed-header">
   <nav class="ed-nav ed-container" aria-label="Navigation principale">
     <a class="ed-brand" href={base} aria-label="NAKORE — accueil">
-      <span class="ed-brand-glyph">N<span>.</span></span><span class="ed-brand-label">NAKORE</span>
+      <span class="ed-brand-glyph" aria-hidden="true">N<span>.</span></span><span class="ed-brand-label">NAKORE</span>
     </a>
     <div class="ed-desktop-links">
       {items.map(item=><a href={item.href} aria-current={active(item.href)?"page":undefined} class:list={["ed-nav-link",{"ed-nav-active":active(item.href)}]}>

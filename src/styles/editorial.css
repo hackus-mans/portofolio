@@ -260,3 +260,16 @@ body.ed-site{background:var(--ed-bg)!important;color:var(--ed-fg)!important;font
 @media(prefers-reduced-motion:reduce){
  .ed-site *,.ed-site *::before,.ed-site *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Studio editorial front page */
+.studio-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-top:clamp(3rem,10vw,7.5rem);padding-bottom:clamp(3rem,9vw,7rem)}
+.studio-index{font:650 .86rem/1.4 ui-monospace,monospace;letter-spacing:.10em;color:#8bdbc5}
+.studio-hero h1{font-size:clamp(3.7rem,10vw,8.5rem);letter-spacing:-.08em;line-height:.86;margin:1.25rem 0}
+.studio-role{font-weight:750;font-size:clamp(1.08rem,2vw,1.4rem);margin:1.3rem 0 .5rem}
+.studio-intro{font-size:1.05rem;line-height:1.65;color:#b7c5cc;max-width:34rem}
+.studio-spotlight{border:1px solid #344a50;background:#121c20;border-radius:14px;padding:clamp(1.25rem,3.5vw,2.1rem)}
+.studio-spotlight h2{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.05;margin:.6rem 0 1.05rem;letter-spacing:-.035em}
+.studio-project{display:grid;gap:.42rem;padding:1.05rem 0;border-top:1px solid #344a50;text-decoration:none;color:#eef8f6}
+.studio-project strong{font-size:1.2rem}.studio-project span{font-size:1rem;color:#bfccd2;line-height:1.5}.studio-project small{font-size:.89rem;color:#8bdbc5}
+.studio-project:hover strong,.ed-read-more:hover{text-decoration:underline;text-underline-offset:.23em}
+@media(max-width:730px){.studio-hero{grid-template-columns:1fr}.studio-hero h1{font-size:clamp(3.5rem,15vw,5rem)}}

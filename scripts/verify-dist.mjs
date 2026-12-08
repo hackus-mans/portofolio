@@ -37,7 +37,7 @@ for(const file of htmls){
 const library=fs.readFileSync(path.join(root,"writeups/index.html"),"utf8");
 const writeupContentRoot=path.resolve("src/content/writeups");
 if(fs.existsSync(writeupContentRoot)){
- const publishedFiles=walk(writeupContentRoot).filter(file=>file.endsWith(".md"));
+ const publishedFiles=walk(writeupContentRoot).filter(file=>file.endsWith(".md") && /^status:[ \t]*(?:"published"|'published'|published)(?:[ \t]*(?:#.*)?)?\r?$/m.test(fs.readFileSync(file,"utf8").split(/^---[ \t]*\r?$/m)[1]||""));
  for(const file of publishedFiles){
    const relative=path.relative(writeupContentRoot,file).split(path.sep).join("/");
    const slug=relative.replace(/\.md$/i,"").replace(/\/index$/i,"");
@@ -47,7 +47,7 @@ if(fs.existsSync(writeupContentRoot)){
  }
 }
 const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
-for(const marker of ["NAKORE","CyberMind X","Compétitions","Ma méthode","Dernières publications techniques","Lire mes writeups"]){
+for(const marker of ["NAKORE","CyberMind X","HoneyShield","Ma méthode","Dernières publications techniques","Découvrir mes projets"]){
  if(!home.includes(marker))bad.push("Homepage marker missing: "+marker);
 }
 if(bad.length){console.error("Site checks failed:\n"+bad.join("\n"));process.exit(1)}

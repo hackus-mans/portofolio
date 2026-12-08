@@ -103,10 +103,10 @@ try {
   await page.goto(root + "writeups/", { waitUntil: "networkidle" });
   const cards = page.locator("[data-wu-entry]");
   const count = await cards.count();
-  const sourceDocs = walk(path.join("src", "content", "writeups")).filter(file => file.endsWith(".md")).length;
+  const sourceDocs = published.length;
   expected(count === sourceDocs, "Write-up cards mismatch: " + count + " visible vs " + sourceDocs + " published Markdown files");
   expected(await page.locator(".wu-section-tab").count() === 4, "Missing fourth CTF tab in Write-ups");
-  expected(await page.locator(".wu-chip[data-wu-filter='platform']").count() > 0, "Missing platform filter");
+  if (count && await page.locator('.wu-card[data-wu-platform]:not([data-wu-platform=""])').count()) expected(await page.locator(".wu-chip[data-wu-filter='platform']").count() > 0, "Missing platform filter");
 
   const search = page.locator("[data-wu-search]");
   if (count) {
