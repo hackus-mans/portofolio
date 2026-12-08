@@ -8,7 +8,8 @@ const baseSchema = z.object({
   updatedAt: z.coerce.date().optional(),
   tags: z.array(z.string()).default([]),
   featured: z.boolean().default(false),
-  status: z.enum(["published", "draft"]).default("published")
+  editorialApproval: z.literal("studio").optional(),
+  status: z.enum(["published", "draft"]).default("draft")
 });
 
 const writeups = defineCollection({
