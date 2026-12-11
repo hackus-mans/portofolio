@@ -93,7 +93,7 @@ jobs:
               parser.feed(file.read())
           print("\n".join(sorted(parser.routes)))
           PY
-          paths=("/" "/writeups/" "/ctf/" "/homelab/" "/projects/" "/about/" "/contact/" "/notes/")
+          paths=("/" "/writeups/" "/ctf/" "/homelab/" "/projects/" "/contact/" "/notes/")
           while IFS= read -r article; do
             if [[ -n "$article" ]]; then paths+=("$article"); fi
           done < /tmp/shade-published-paths.txt
@@ -115,13 +115,15 @@ jobs:
               exit 1
             fi
           done
-          for attempt in {1..6}; do
-            status=$(curl --location --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 25 "$base/journal/") || status=000
-            if [[ "$status" == "404" ]]; then
-              echo "All public SHADE URLs responded with HTTP 200; retired Journal returned HTTP 404."
-              exit 0
+          for retired in /journal/ /about/; do
+            for attempt in {1..6}; do
+              status=$(curl --location --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 25 "$base$retired") || status=000
+              if [[ "$status" == "404" ]]; then break; fi
+              sleep 5
+            done
+            if [[ "$status" != "404" ]]; then
+              echo "::error::Retired route $retired did not return HTTP 404 (last response: $status)."
+              exit 1
             fi
-            sleep 5
           done
-          echo "::error::Retired Journal did not return HTTP 404 (last response: $status)."
-          exit 1
+          echo "All public SHADE URLs responded with HTTP 200; retired routes returned HTTP 404."

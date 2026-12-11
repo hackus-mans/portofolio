@@ -67,7 +67,7 @@ try {
   // Representative mobile/tablet routes, including the long image-heavy write-ups.
   const published = routes.filter(route => route.startsWith("writeups/") && route !== "writeups/");
   const targets = [...new Set([
-    "", "writeups/", "ctf/", "homelab/", "projects/", "about/",
+    "", "writeups/", "ctf/", "homelab/", "projects/", "contact/",
     ...published.slice(0, 5)
   ])].filter(route => routes.includes(route));
 

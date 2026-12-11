@@ -1,17 +1,45 @@
 ---
 import CommandLayout from "../layouts/CommandLayout.astro";
+import {site} from "../config";
 const base=import.meta.env.BASE_URL.replace(/\/$/,"")+"/";
 ---
 <CommandLayout><main id="main-content" class="v2">
 
-<section class="hero"><div><p class="eyebrow"><i></i> LOMÉ, TOGO <b> / </b> CYBERSÉCURITÉ</p><h1>Joseph<br><em>NAKORE.</em></h1><p class="intro">Étudiant en cybersécurité à IPNET. Je construis des labs pour comprendre les incidents, lire les signaux et vérifier que les défenses fonctionnent.</p><a class="button" href="#projects">Découvrir mes projets</a></div>
+<section class="hero"><div><p class="eyebrow"><i></i> LOMÉ, TOGO <b> / </b> CYBERSÉCURITÉ</p><h1>Joseph<br><em>NAKORE.</em></h1><p class="intro">{site.intro}</p><a class="button" href="#projects">Découvrir mes projets</a></div>
 <div class="diagram" aria-hidden="true"><svg viewBox="0 0 380 320" fill="none"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#20362e"/></pattern></defs><rect width="380" height="320" fill="url(#grid)"/><circle cx="190" cy="160" r="106" stroke="#2d5444"/><circle cx="190" cy="160" r="80" stroke="#365b4c" stroke-dasharray="4 5"/><path d="M190 40v40m0 160v40M70 160h40m160 0h40" stroke="#a4f2ca"/><path d="m155 134 35-16 35 16v31c0 24-22 37-35 43-13-6-35-19-35-43z" fill="#132c24" stroke="#a4f2ca" stroke-width="2"/><path d="m176 161 10 10 20-20" stroke="#a4f2ca" stroke-width="3"/><circle cx="190" cy="40" r="5" fill="#a4f2ca"/><circle cx="310" cy="160" r="5" fill="#a4f2ca"/><circle cx="190" cy="280" r="5" fill="#a4f2ca"/><circle cx="70" cy="160" r="5" fill="#a4f2ca"/></svg><div><span>OBSERVATION</span><span>CORRÉLATION</span><span>VALIDATION</span></div></div></section>
 <section class="section" id="projects"><p class="eyebrow">TRAVAUX SÉLECTIONNÉS</p><h2>Ce que je construis</h2>
 <div class="projects"><article class="card"><div class="motif hive" aria-hidden="true">⬡</div><div class="inner"><p class="eyebrow">HONEYPOT · PROJET D’ÉQUIPE</p><h3><a href={base+"projects/honeyshield/"}>HoneyShield</a></h3><p>Un honeypot Cowrie pour observer et documenter les activités suspectes sur un leurre. Premier prix JPOPE 2026, catégorie Réseaux et Cybersécurité.</p><details><summary>Voir le périmètre</summary><p>Le projet s’appuie sur un environnement de test. Le prototype et la présentation ne sont pas une promesse de protection en production.</p></details></div></article>
 <article class="card"><div class="motif signal" aria-hidden="true"><svg viewBox="0 0 280 100" fill="none"><path d="M0 50h65l15-20 18 43 24-62 23 79 25-40h110" stroke="currentColor" stroke-width="3"/></svg></div><div class="inner"><p class="eyebrow">MINI-SOC · LAB PERSONNEL</p><h3><a href={base+"projects/cybermind-x/"}>CyberMind X</a></h3><p>Un environnement Wazuh et Suricata pour rapprocher les alertes réseau des journaux de postes Linux et Windows.</p><details><summary>Voir le périmètre</summary><p>Le lab sert à vérifier qu’une activité observée produit les alertes attendues, puis à interpréter ce que les journaux permettent réellement d’affirmer.</p></details></div></article></div><p><a href={base+"projects/"}>Tous les projets</a></p></section>
-<section class="section track" id="parcours"><div><p class="eyebrow">PARCOURS</p><h2>Apprendre par les preuves</h2><p>Licence professionnelle en cybersécurité, IPNET Institute of Technology.</p></div><ul><li><strong>Cyber_Dr0p</strong><span>Équipe vainqueure du CTF TCC Hack &amp; Defend, Lomé · 2026</span></li><li><strong>Fortinet NSE 3</strong><span>Certification obtenue en décembre 2026</span></li></ul></section>
+<section class="section track" id="parcours" aria-labelledby="parcours-title">
+  <div>
+    <p class="eyebrow">PARCOURS</p>
+    <h2 id="parcours-title">Apprendre par les preuves</h2>
+    <p>{site.education.program} à {site.education.school}, {site.education.location} · {site.education.period}.</p>
+    <p>Avec HoneyShield, CyberMind X et <a href={base+"projects/lumina-academy/"}>Lumina Academy</a>, j’expérimente en détection, en automatisation et en formation.</p>
+  </div>
+  <ul>
+    <li><strong>Cyber_Dr0p</strong><span>Équipe vainqueure du CTF TCC Hack &amp; Defend, Lomé · 2026</span></li>
+    <li><strong>Fortinet NSE 3</strong><span>Certification obtenue en décembre 2026</span></li>
+    <li><strong>Certifications en préparation</strong><span>{site.currentTargets.join(" et ")}</span></li>
+  </ul>
+</section>
 
-<section class="section track" id="approach"><div><p class="eyebrow">MÉTHODE</p><h2>Ma méthode</h2><p>Observer un signal, formuler une hypothèse, tester en environnement isolé et documenter ce qui a été vérifié.</p></div><div id="skills"><p class="eyebrow">DOMAINES</p><ul><li><strong>Détection et analyse</strong><span>Wazuh · Suricata · Cowrie</span></li><li><strong>Systèmes et réseaux</strong><span>Linux · Windows · segmentation réseau</span></li></ul></div></section>
+<section class="section" id="approach" aria-labelledby="method-title">
+  <p class="eyebrow">MÉTHODE ET COMPÉTENCES</p>
+  <h2 id="method-title">Ma méthode : comprendre avant d’agir</h2>
+  <p class="profile-copy">J’observe un signal, je formule une hypothèse, puis je la teste en environnement isolé. Je documente ce que j’ai pu vérifier et les limites de mes expériences. Mon objectif : relier sécurité offensive, détection et conception de solutions.</p>
+  <div class="projects" id="skills">
+    {site.capabilities.map(capability => (
+      <article class="card inner skill-card">
+        <h3>{capability.title}</h3>
+        <p>{capability.description}</p>
+        <ul class="tool-tags" aria-label={"Outils et sujets : " + capability.title}>
+          {capability.tools.map(tool => <li>{tool}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
 <section class="section" id="contact"><p class="eyebrow">CONTACT</p><h2>Échangeons sur tes projets.</h2><p>Stage, collaboration ou retour sur un lab ?</p><a class="button" href={base+"contact/"}>Me contacter</a></section>
 </main></CommandLayout>
 <style>
@@ -20,5 +48,9 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,"")+"/";
 .v2 a{color:inherit;text-underline-offset:.2em}.v2 a:hover{color:var(--mint)}.v2 :focus-visible{outline:3px solid var(--mint);outline-offset:4px}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-block:clamp(3rem,8vw,7rem)}.eyebrow{font:700 .85rem/1.5 ui-monospace,monospace;letter-spacing:.1em;color:var(--mint)}.eyebrow i{display:inline-block;width:.6rem;height:.6rem;background:var(--mint);border-radius:50%;margin-right:.35rem}.eyebrow b{margin-inline:.45rem;color:var(--soft)}h1,h2,h3{line-height:1.06;letter-spacing:-.045em;margin:.3em 0}h1{font-size:clamp(4rem,10vw,8.5rem)}h1 em{font-style:normal;color:var(--mint)}h2{font-size:clamp(2rem,5vw,3.75rem)}h3{font-size:clamp(1.6rem,4vw,2.6rem)}p{color:var(--soft)}.intro{font-size:1.15rem;max-width:32rem;margin-bottom:1.6rem}.button,button{display:inline-block;background:var(--mint);color:var(--bg);font-weight:800;border:1px solid transparent;border-radius:.42rem;text-decoration:none;padding:.6rem 1rem}.button:hover{color:var(--bg);background:#dcffec}.diagram{border:1px solid var(--edge);border-radius:.85rem;overflow:hidden;background:#122019}.diagram svg{display:block;width:100%}.diagram>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.85rem;border-top:1px solid var(--edge);color:var(--soft);font:700 .83rem/1.5 ui-monospace,monospace}.section{padding-block:2.5rem 3.8rem;border-top:1px solid var(--edge)}.projects,.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.5rem}.card,.box{background:var(--panel);border:1px solid var(--edge);border-radius:.85rem;overflow:hidden}.inner,.box{padding:clamp(1rem,3vw,1.8rem)}.motif{background:#20392c;min-height:9rem;display:grid;place-items:center;color:var(--mint);border-bottom:1px solid var(--edge)}.hive{font:7.5rem/.95 system-ui}.signal svg{width:min(75%,16rem)}summary{cursor:pointer;color:var(--mint);font-weight:700}.track{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.track ul{list-style:none;padding:0;margin:0}.track li{display:grid;gap:.1rem;padding:.8rem 0;border-bottom:1px solid var(--edge)}.track li span{color:var(--soft)}
 .v2 a.button{color:var(--bg)}.v2 a.button:hover{color:var(--bg)}.v2 h3 a{text-decoration:none}.v2 h3 a:hover{text-decoration:underline}
+#parcours,#approach{scroll-margin-top:5.5rem}.profile-copy{max-width:66ch}
+.skill-card h3{font-size:clamp(1.25rem,3vw,1.85rem)}
+.tool-tags{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.tool-tags li{max-width:100%;overflow-wrap:anywhere;padding:.2rem .5rem;border:1px solid var(--edge);border-radius:.3rem;color:var(--soft);font-size:.82rem}
 @media(max-width:760px){.hero,.projects,.track{grid-template-columns:minmax(0,1fr)}.hero>*,.projects>*,.track>*{min-width:0}.diagram{width:100%;max-width:32rem}.diagram>div{font-size:.76rem}.hero{padding-block:2.5rem 3rem}.v2 h1{font-size:clamp(3rem,12vw,4rem)}.v2 h2,.v2 h3{overflow-wrap:anywhere}}
 </style>
