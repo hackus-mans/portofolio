@@ -50,8 +50,17 @@ if(fs.existsSync(writeupContentRoot)){
  }
 }
 const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
-for(const marker of ["NAKORE","CyberMind X","HoneyShield","Ma méthode","Découvrir mes projets",'id="parcours"','id="skills"',"IPNET Institute of Technology","Certifications en préparation"]){
+for(const marker of ["NAKORE","CyberMind X","HoneyShield","Ma méthode","Découvrir mes projets",'id="parcours"','id="skills"',"IPNET Institute of Technology","Fortinet NSE 3"]){
  if(!home.includes(marker))bad.push("Homepage marker missing: "+marker);
+}
+const certPage=fs.readFileSync(path.join(root,"certifications/index.html"),"utf8");
+for(const marker of ["Certification obtenue","Fortinet NSE 3","Autres formations et titres"]){
+ if(!certPage.includes(marker))bad.push("Certifications marker missing: "+marker);
+}
+for(const [page,html] of [["Home",home],["Certifications",certPage]]){
+ for(const marker of ["Certifications en préparation","Examens en préparation","HTB CPTS","Hackviser CAPT"]){
+  if(html.includes(marker))bad.push(page+": unwanted exam goal text: "+marker);
+ }
 }
 if(bad.length){console.error("Site checks failed:\n"+bad.join("\n"));process.exit(1)}
 console.log("Site checks passed: "+htmls.length+" HTML pages; "+required.length+" required routes; all internal href/src references resolved.");

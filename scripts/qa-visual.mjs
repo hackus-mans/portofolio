@@ -90,7 +90,7 @@ try {
         expected((await skills.getAttribute("open")) === null, "Skills disclosure should start closed on mobile");
         await skills.locator("summary").click();
         expected(await skills.getAttribute("open") !== null, "Skills disclosure failed to open");
-        expected(await skills.getByText("Certifications en préparation", { exact: false }).isVisible(), "Certification goals hidden after expanding skills");
+        expected(await skills.getByText("Détection & SOC", { exact: true }).isVisible(), "Skill details hidden after expanding skills");
         const fits = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 3);
         expected(fits, "Expanded skills overflow on mobile");
         await skills.locator("summary").click();

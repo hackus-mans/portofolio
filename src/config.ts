@@ -66,7 +66,6 @@ export const site = {
     "Cisco — Cybersecurity & Networking Basics",
     "CPPS — Hack&fix"
   ],
-  currentTargets:["HTB CPTS","Hackviser CAPT"],
   education:{school:"IPNET Institute of Technology",program:"Licence professionnelle en Cybersécurité",period:"2024–2027",location:"Lomé, Togo"},
   roadmap:{
     name:"Lumina Academy",
