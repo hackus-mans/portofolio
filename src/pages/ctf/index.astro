@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ShadeBrowser from "../../components/ShadeBrowser.astro";
-import {getCollection} from "astro:content";
+import {publicCompetitions} from "../../lib/ctf-visibility";
+import "../../styles/portfolio-collection.css";
 import {slugFromId,formatDate} from "../../lib/content";
 import "../../styles/shade-sections.css";
 
 const base=import.meta.env.BASE_URL.replace(/\/?$/,"/"); 
-const all=await getCollection("ctf");
-const competitions=all.filter(c=>c.data.status==="published")
+const competitions=(await publicCompetitions())
   .sort((a,b)=>a.data.title.localeCompare(b.data.title,"fr"));
 const entries=competitions.map(c=>({
  title:c.data.title,
@@ -21,18 +21,27 @@ const entries=competitions.map(c=>({
 }));
 const years=[...new Set(entries.map(c=>c.facets.year).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
 ---
-<BaseLayout title="CTF — Joseph NAKORE" description="Compétitions Capture The Flag : dossiers, catégories et write-ups techniques.">
-  <main class="shade-section-page" id="main-content"><div class="shade-wide">
-    <ShadeBrowser
-      eyebrow="CTF / COMPÉTITIONS"
-      title="Capture The Flag"
-      description="Explore mes compétitions. Ouvre un événement pour retrouver ses catégories et les challenges dont j'ai autorisé la publication."
+<BaseLayout title="Compétitions CTF — Joseph NAKORE" description="Résultats en compétition Capture The Flag et dossiers publics.">
+  <main id="main-content" class="portfolio-collection">
+    <header class="collection-heading">
+      <p class="collection-kicker">Compétitions</p>
+      <h1>Capture The Flag<span>.</span></h1>
+    </header>
+    <article class="collection-card">
+      <p class="collection-kicker">1re place · équipe Cyber_Dr0p</p>
+      <h2>TCC Hack &amp; Defend</h2>
+      <p>Lomé · 2026</p>
+    </article>
+    <ul class="collection-actions">
+      <li><a class="collection-link" href={base+"writeups/"}>Lire mes comptes rendus de lab <span aria-hidden="true">↗</span></a></li>
+    </ul>
+    {entries.length>0&&<ShadeBrowser
+      eyebrow="Documentation"
+      title="Dossiers de compétition"
+      description="Retrouve les événements et les comptes rendus qui y sont associés."
       base={base}
       entries={entries}
       filters={[{key:"year",label:"Année",values:years}]}
-      links={[{label:"Explorer tous mes write-ups",href:base+"writeups/"},{label:"Voir les challenges CTF publiés",href:base+"writeups/?type=ctf"}]}
-      emptyTitle="Aucune compétition enregistrée"
-      emptyText="Dès qu'un dossier de compétition sera synchronisé depuis CTF/ dans Obsidian, sa fiche apparaîtra ici. Les write-ups restent privés sans publish: true."
-    />
-  </div></main>
+    />}
+  </main>
 </BaseLayout>

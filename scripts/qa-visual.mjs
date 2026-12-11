@@ -116,13 +116,20 @@ try {
   const count = await cards.count();
   const sourceDocs = published.length;
   expected(count === sourceDocs, "Write-up cards mismatch: " + count + " visible vs " + sourceDocs + " published Markdown files");
-  expected(await page.locator(".wu-section-tab").count() === 4, "Missing fourth CTF tab in Write-ups");
-  if (count && await page.locator('.wu-card[data-wu-platform]:not([data-wu-platform=""])').count()) expected(await page.locator(".wu-chip[data-wu-filter='platform']").count() > 0, "Missing platform filter");
-
+  const data = await cards.evaluateAll(items => items.map(item => ({ ...item.dataset })));
+  const kinds = new Set(data.map(item => item.wuSection).filter(kind => ["Challenges", "Laboratoires"].includes(kind)));
+  if (data.some(item => item.wuContext === "CTF")) kinds.add("CTF");
+  const tabs = page.locator(".wu-section-tab");
+  expected(await tabs.count() === (kinds.size > 1 ? kinds.size + 1 : 0), "Write-up tabs must reflect available types");
+  const platforms = new Set(data.map(item => item.wuPlatform).filter(Boolean));
+  expected(await page.locator(".wu-chip[data-wu-filter='platform']").count() === (platforms.size > 1 ? platforms.size + 1 : 0), "Show the platform filter only when it offers a choice");
   const search = page.locator("[data-wu-search]");
   if (count) {
-    await page.locator('[data-wu-section="Laboratoires"].wu-section-tab').click();
-    expected(await page.locator('[data-wu-section="Laboratoires"].wu-section-tab').getAttribute("aria-pressed") === "true", "Lab filter not interactive");
+    const firstFilter = page.locator(".wu-chip[data-wu-filter]:not([data-wu-value=''])").first();
+    if (await firstFilter.count()) {
+      await firstFilter.click();
+      expected(await firstFilter.getAttribute("aria-pressed") === "true", "Write-up facet not interactive");
+    }
     await search.fill("xyz-impossible-query-6281");
     expected(await page.locator("[data-wu-empty]").isVisible(), "No-results message not visible");
     await page.locator("[data-wu-reset]").click();

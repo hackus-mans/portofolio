@@ -1,8 +1,30 @@
 ---
-import ArchiveCollection from "../../components/ArchiveCollection.astro";
-import {site} from "../../config";
-const rawBase=import.meta.env.BASE_URL;
-const base=rawBase.endsWith("/")?rawBase:rawBase+"/";
-const entries=site.projects.map(p=>({title:p.name,summary:p.summary,kind:p.type,tags:p.tags,href:base+p.href,dateText:p.status}));
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/portfolio-collection.css";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const selected = [
+  { title:"HoneyShield", slug:"honeyshield", domain:"Honeypot", summary:"Observer les activités suspectes sur un leurre Cowrie en environnement contrôlé.", status:"Projet d’équipe · 1er prix JPOPE 2026" },
+  { title:"CyberMind X", slug:"cybermind-x", domain:"Détection", summary:"Rapprocher les alertes Wazuh et Suricata des événements Linux et Windows dans un mini-SOC.", status:"Lab personnel" },
+  { title:"Lumina Academy", slug:"lumina-academy", domain:"Formation", summary:"Relier les bases systèmes et réseaux aux spécialisations dans une feuille de route interactive.", status:"Projet en développement" },
+];
 ---
-<ArchiveCollection title="Projets" overline="SYSTEMS / THE PORTFOLIO" description="Des systèmes construits pour apprendre, expérimenter et transmettre : objectifs, architecture, décisions, résultats et limites documentées." entries={entries} kind="projets" />
+<BaseLayout title="Projets — Joseph NAKORE" description="Trois projets : HoneyShield, CyberMind X et Lumina Academy.">
+  <main class="portfolio-collection" id="main-content">
+    <header class="collection-heading">
+      <p class="collection-kicker">Travaux sélectionnés</p>
+      <h1>Projets<span>.</span></h1>
+      <p>Trois projets qui montrent ce que je construis, ce que je teste et ce que j’en apprends.</p>
+    </header>
+    <div class="collection-grid">
+      {selected.map(project => (
+        <article class="collection-card">
+          <p class="collection-kicker">{project.domain}</p>
+          <h2>{project.title}</h2>
+          <p>{project.summary}</p>
+          <p class="collection-status">{project.status}</p>
+          <a class="collection-link" href={base+"projects/"+project.slug+"/"} aria-label={"Découvrir "+project.title}>Découvrir le projet <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

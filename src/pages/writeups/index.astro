@@ -9,7 +9,7 @@ const entries = (await getCollection("writeups"))
   .filter(entry => entry.data.status === "published")
   .sort((a,b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime() || a.data.title.localeCompare(b.data.title,"fr"))
   .map(entry => ({
-    title: entry.data.title,
+    title: entry.data.title === "Ignitiion" ? "Ignition" : entry.data.title,
     summary: entry.data.summary,
     platform: entry.data.platform || "Autre",
     section: entry.data.section === "Challenges" ? "Challenges" : entry.data.section === "LABs" ? "Laboratoires" : "Autres",
@@ -37,57 +37,47 @@ const sections = [
   {name:"Laboratoires", key:"Laboratoires", count:entries.filter(e=>e.section==="Laboratoires").length},
   {name:"CTF", key:"CTF", count:entries.filter(e=>e.context==="CTF").length}
 ];
+const visibleSections = sections.filter(section => section.key && section.count > 0);
 const filters = [
   {key:"platform", label:"Plateforme", values:platforms},
   {key:"category", label:"Domaine", values:categories},
   ...(competitions.length?[{key:"competition",label:"Compétition",values:competitions}]:[]),
   ...(difficulties.length?[{key:"difficulty",label:"Difficulté",values:difficulties}]:[]),
   ...(systems.length?[{key:"os",label:"Système",values:systems}]:[])
-];
+].filter(group => group.values.length > 1);
 ---
 <BaseLayout title="Write-ups — Joseph NAKORE" description="Comptes rendus de laboratoires et challenges, sélectionnés et publiés après vérification.">
   <main class="wu-page" id="main-content" data-wu-page>
     <div class="wu-container">
       <header class="wu-heading">
         <a class="wu-back" href={base}>← Retour au portfolio</a>
-        <div class="wu-eyebrow"><span class="wu-pulse"></span> PRACTICE / WRITE-UPS</div>
+        <div class="wu-eyebrow"><span class="wu-pulse"></span> COMPTES RENDUS TECHNIQUES</div>
         <div class="wu-heading-row">
           <div>
             <h1>Write-ups<span>.</span></h1>
-            <p>Un espace dédié à mes comptes rendus techniques vérifiés. Mes notes restent privées tant qu'elles n'ont pas été relues et explicitement approuvées pour publication.</p>
+            <p>Mes comptes rendus de laboratoires et de challenges, classés par sujet.</p>
           </div>
           <div class="wu-counter"><strong>{entries.length.toString().padStart(2,"0")}</strong><span>ARTICLES</span></div>
-        </div>
-        <nav class="wu-related-nav" aria-label="Explorer les autres rubriques">
-          <a href={base+"ctf/"}>Compétitions CTF ↗</a>
-          <a href={base+"homelab/"}>Home Lab ↗</a>
-        </nav>
-        <div class="wu-stats" aria-label="Contenu des write-ups">
-          <span><strong>{sections[1].count}</strong> challenges</span>
-          <span><strong>{sections[2].count}</strong> laboratoires</span>
-          {sections[3].count>0&&<span><strong>{sections[3].count}</strong> challenges CTF</span>}
-          <span><strong>{platforms.length}</strong> plateformes</span>
-          <span><strong>{categories.length}</strong> domaines</span>
         </div>
       </header>
 
       <section class="wu-browser" aria-label="Explorer les write-ups">
         {entries.length>0&&(
           <Fragment>
-        <div class="wu-section-tabs" role="group" aria-label="Type de write-up">
-          {sections.map(section=>
+        {visibleSections.length>1&&<div class="wu-section-tabs" role="group" aria-label="Type de write-up">
+          {[sections[0],...visibleSections].map(section=>
             <button class:list={["wu-section-tab",{"is-active":!section.key}]} type="button"
               data-wu-section={section.key || "all"} aria-pressed={!section.key}>
               {section.name}<span>{section.count}</span>
             </button>
           )}
-        </div>
+        </div>}
         <label class="wu-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.9"/><path d="m16 16 5 5"/></svg>
           <input type="search" data-wu-search placeholder="Machine, vulnérabilité, outil, commande…" aria-label="Rechercher dans les write-ups" autocomplete="off"/>
           <span class="wu-shortcut" aria-hidden="true">/</span>
         </label>
-        <div class="wu-facet-panel">
+        {filters.length>0&&<div class="wu-facet-panel">
           {filters.map(group=>(
             <div class="wu-filter-group">
               <span class="wu-filter-label">{group.label}</span>
@@ -101,7 +91,7 @@ const filters = [
               </div>
             </div>
           ))}
-        </div>
+        </div>}
         <div class="wu-status-line">
           <span data-wu-count aria-live="polite">{entries.length} article{entries.length===1?"":"s"} affichés</span>
           <button type="button" class="wu-reset" data-wu-reset hidden>Réinitialiser les filtres ↺</button>

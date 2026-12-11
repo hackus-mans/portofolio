@@ -93,7 +93,7 @@ jobs:
               parser.feed(file.read())
           print("\n".join(sorted(parser.routes)))
           PY
-          paths=("/" "/writeups/" "/ctf/" "/homelab/" "/projects/" "/contact/" "/notes/")
+          paths=("/" "/writeups/" "/ctf/" "/homelab/" "/projects/" "/contact/" "/notes/" "/certifications/")
           while IFS= read -r article; do
             if [[ -n "$article" ]]; then paths+=("$article"); fi
           done < /tmp/shade-published-paths.txt
@@ -115,7 +115,7 @@ jobs:
               exit 1
             fi
           done
-          for retired in /journal/ /about/; do
+          for retired in /journal/ /about/ /ctf/piece-jointe/; do
             for attempt in {1..6}; do
               status=$(curl --location --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 25 "$base$retired") || status=000
               if [[ "$status" == "404" ]]; then break; fi

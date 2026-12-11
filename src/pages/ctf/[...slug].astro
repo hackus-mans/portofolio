@@ -1,11 +1,12 @@
 ---
 import {getCollection,render} from "astro:content";
+import {publicCompetitions} from "../../lib/ctf-visibility";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {slugFromId,formatDate} from "../../lib/content";
 import "../../styles/shade-sections.css";
 
 export async function getStaticPaths(){
- const entries=(await getCollection("ctf")).filter(c=>c.data.status==="published");
+ const entries=await publicCompetitions();
  return entries.map(entry=>({
    params:{slug:slugFromId(entry.id).replace(/^obsidian\//,"")},
    props:{entry}
@@ -44,7 +45,6 @@ const backToLibrary=base+"writeups/?type=ctf&competition="+encodeURIComponent(en
    <section class="shade-related" aria-labelledby="challenges-title">
      <div class="shade-eyebrow">~/ SOLUTIONS DOCUMENTÉES</div>
      <h2 id="challenges-title">Challenges & catégories <span>{challenges.length}</span></h2>
-     <p class="shade-muted">Seuls les challenges dont le fichier Markdown porte <code>publish: true</code> sont affichés.</p>
      {categories.length?categories.map(category=><section class="shade-category" aria-label={"Challenges "+category.name}>
        <div class="shade-category-head"><h3>{category.name}</h3><span>{category.entries.length} write-up{category.entries.length>1?"s":""}</span></div>
        <div class="shade-linked-grid">{category.entries.map(w=><a class="shade-linked-card" href={base+"writeups/"+slugFromId(w.id)+"/"}>
@@ -53,7 +53,7 @@ const backToLibrary=base+"writeups/?type=ctf&competition="+encodeURIComponent(en
        </a>)}</div>
      </section>):<p class="shade-muted">Aucun challenge publié pour le moment. Cette compétition reste accessible.</p>}
      <nav class="shade-crossnav" aria-label="Continuer la navigation">
-       <a href={backToLibrary}>Voir les write-ups de cette compétition ↗</a>
+       {challenges.length>0&&<a href={backToLibrary}>Voir les write-ups de cette compétition ↗</a>}
        <a href={base+"ctf/"}>Toutes les compétitions ↗</a>
      </nav>
    </section>

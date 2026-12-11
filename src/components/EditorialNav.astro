@@ -6,7 +6,7 @@ const items=[
  {name:"Accueil",href:base},
  {name:"Projets",href:base+"projects/"},
  {name:"CTF",href:base+"ctf/"},
- {name:"Writeups",href:base+"writeups/"},
+ {name:"Write-ups",href:base+"writeups/"},
  {name:"Certifications",href:base+"certifications/"},
  {name:"Contact",href:base+"contact/"}
 ];
@@ -26,7 +26,7 @@ const active=(link:string)=>link===base?current===base:current.startsWith(link);
       <summary aria-label="Ouvrir ou fermer le menu de navigation"><span class="ed-menu-lines" aria-hidden="true"><i></i><i></i><i></i></span><span class="ed-menu-text">Menu</span></summary>
       <div class="ed-mobile-panel">
         {items.map(item=><a href={item.href} aria-current={active(item.href)?"page":undefined} class:list={["ed-mobile-link",{"ed-mobile-active":active(item.href)}]}>
-          <span>{item.name}</span><span class="ed-mobile-code">{item.href===base?"~":"~/"+item.href.slice(base.length)}</span>
+          <span>{item.name}</span>
         </a>)}
         <a class="ed-mobile-external" href={site.social[0].href} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>

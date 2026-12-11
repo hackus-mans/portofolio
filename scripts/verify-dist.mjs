@@ -11,7 +11,7 @@ const required=[
  "ctf/index.html","homelab/index.html","certifications/index.html","contact/index.html"
 ];
 const bad=[];
-for(const route of ["journal","about"]){
+for(const route of ["journal","about","ctf/piece-jointe"]){
  if(fs.existsSync(path.join(root,route)))bad.push("Retired route is still present: "+route);
 }
 for(const rel of required){if(!fs.existsSync(path.join(root,rel)))bad.push("Route missing: "+rel)}
@@ -53,6 +53,12 @@ const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
 for(const marker of ["NAKORE","CyberMind X","HoneyShield","Ma méthode","Découvrir mes projets",'id="parcours"','id="skills"',"IPNET Institute of Technology","Fortinet NSE 3"]){
  if(!home.includes(marker))bad.push("Homepage marker missing: "+marker);
 }
+const projects=fs.readFileSync(path.join(root,"projects/index.html"),"utf8");
+for(const slug of ["honeyshield","cybermind-x","lumina-academy"]){
+ if(!projects.includes(base+"projects/"+slug+"/"))bad.push("Selected project missing: "+slug);
+}
+const ctf=fs.readFileSync(path.join(root,"ctf/index.html"),"utf8");
+if(!ctf.includes("TCC Hack &amp; Defend")||ctf.includes("Pièce jointe"))bad.push("Invalid CTF showcase");
 const certPage=fs.readFileSync(path.join(root,"certifications/index.html"),"utf8");
 for(const marker of ["Certification obtenue","Fortinet NSE 3","Autres formations et titres"]){
  if(!certPage.includes(marker))bad.push("Certifications marker missing: "+marker);
