@@ -7,10 +7,11 @@ const required=[
  "projects/cybermind-x/index.html","projects/honeyshield/index.html",
  "projects/lumina-academy/index.html","projects/mcp-automation/index.html",
  "projects/labs-ctf/index.html","writeups/index.html","labs/index.html",
- "notes/index.html","roadmap/index.html","journal/index.html",
+ "notes/index.html","roadmap/index.html",
  "ctf/index.html","homelab/index.html","certifications/index.html","contact/index.html"
 ];
 const bad=[];
+if(fs.existsSync(path.join(root,"journal")))bad.push("Retired Journal route is still present.");
 for(const rel of required){if(!fs.existsSync(path.join(root,rel)))bad.push("Route missing: "+rel)}
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(v=>v.isDirectory()?walk(path.join(dir,v.name)):[path.join(dir,v.name)]);
 const htmls=walk(root).filter(f=>f.endsWith(".html"));
@@ -47,7 +48,7 @@ if(fs.existsSync(writeupContentRoot)){
  }
 }
 const home=fs.readFileSync(path.join(root,"index.html"),"utf8");
-for(const marker of ["NAKORE","CyberMind X","HoneyShield","Ma méthode","Dernières publications techniques","Découvrir mes projets"]){
+for(const marker of ["NAKORE","CyberMind X","HoneyShield","Ma méthode","Découvrir mes projets"]){
  if(!home.includes(marker))bad.push("Homepage marker missing: "+marker);
 }
 if(bad.length){console.error("Site checks failed:\n"+bad.join("\n"));process.exit(1)}

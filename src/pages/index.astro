@@ -1,7 +1,5 @@
 ---
 import CommandLayout from "../layouts/CommandLayout.astro";
-import {getPublications} from "../lib/publications";
-const publications=await getPublications();
 const base=import.meta.env.BASE_URL.replace(/\/$/,"")+"/";
 ---
 <CommandLayout><main id="main-content" class="v2">
@@ -13,9 +11,6 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,"")+"/";
 <article class="card"><div class="motif signal" aria-hidden="true"><svg viewBox="0 0 280 100" fill="none"><path d="M0 50h65l15-20 18 43 24-62 23 79 25-40h110" stroke="currentColor" stroke-width="3"/></svg></div><div class="inner"><p class="eyebrow">MINI-SOC · LAB PERSONNEL</p><h3><a href={base+"projects/cybermind-x/"}>CyberMind X</a></h3><p>Un environnement Wazuh et Suricata pour rapprocher les alertes réseau des journaux de postes Linux et Windows.</p><details><summary>Voir le périmètre</summary><p>Le lab sert à vérifier qu’une activité observée produit les alertes attendues, puis à interpréter ce que les journaux permettent réellement d’affirmer.</p></details></div></article></div><p><a href={base+"projects/"}>Tous les projets</a></p></section>
 <section class="section track" id="parcours"><div><p class="eyebrow">PARCOURS</p><h2>Apprendre par les preuves</h2><p>Licence professionnelle en cybersécurité, IPNET Institute of Technology.</p></div><ul><li><strong>Cyber_Dr0p</strong><span>Équipe vainqueure du CTF TCC Hack &amp; Defend, Lomé · 2026</span></li><li><strong>Fortinet NSE 3</strong><span>Certification obtenue en décembre 2026</span></li></ul></section>
 
-<section class="section" id="writeups"><p class="eyebrow">JOURNAL TECHNIQUE</p><h2>Dernières publications techniques</h2><div class="projects">
-{publications.slice(0,4).map(item => <article class="card inner"><p class="eyebrow">{item.kind} · {item.dateText}</p><h3><a href={item.href}>{item.title}</a></h3><p>{item.summary}</p></article>)}
-</div><p><a href={base+"journal/"}>Ouvrir le journal</a></p></section>
 <section class="section track" id="approach"><div><p class="eyebrow">MÉTHODE</p><h2>Ma méthode</h2><p>Observer un signal, formuler une hypothèse, tester en environnement isolé et documenter ce qui a été vérifié.</p></div><div id="skills"><p class="eyebrow">DOMAINES</p><ul><li><strong>Détection et analyse</strong><span>Wazuh · Suricata · Cowrie</span></li><li><strong>Systèmes et réseaux</strong><span>Linux · Windows · segmentation réseau</span></li></ul></div></section>
 <section class="section" id="contact"><p class="eyebrow">CONTACT</p><h2>Échangeons sur tes projets.</h2><p>Stage, collaboration ou retour sur un lab ?</p><a class="button" href={base+"contact/"}>Me contacter</a></section>
 </main></CommandLayout>
