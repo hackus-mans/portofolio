@@ -84,6 +84,17 @@ try {
     }
     if (width === 390) {
       await page.goto(root, { waitUntil: "networkidle" });
+      const skills = page.locator("#skills");
+      expected(await skills.count() === 1, "Missing skills disclosure on the homepage");
+      if (await skills.count() === 1) {
+        expected((await skills.getAttribute("open")) === null, "Skills disclosure should start closed on mobile");
+        await skills.locator("summary").click();
+        expected(await skills.getAttribute("open") !== null, "Skills disclosure failed to open");
+        expected(await skills.getByText("Certifications en préparation", { exact: false }).isVisible(), "Certification goals hidden after expanding skills");
+        const fits = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 3);
+        expected(fits, "Expanded skills overflow on mobile");
+        await skills.locator("summary").click();
+      }
       const menu = page.locator(".ed-mobile-menu summary");
       expected(await menu.isVisible(), "Mobile menu hidden at 390px");
       if (await menu.isVisible()) {
