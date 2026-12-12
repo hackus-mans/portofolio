@@ -34,6 +34,26 @@ const visit = async (page, route, width, options = {}) => {
     if (await portrait.count() === 1) {
       expected(await portrait.isVisible(), "Portrait hidden at " + width + "px");
       expected(await portrait.evaluate(img => img.complete && img.naturalWidth === 1026), "Homepage portrait did not load");
+      if ([390, 1440].includes(width)) {
+        const opener = page.getByRole("link", { name: "Agrandir le portrait de Joseph NAKORE" });
+        const viewer = page.getByRole("dialog", { name: "Portrait en grand de Joseph NAKORE" });
+        const original = await portrait.boundingBox();
+        if (width === 1440) {
+          await opener.focus();
+          await page.keyboard.press("Enter");
+        } else {
+          await opener.click();
+        }
+        expected(await viewer.isVisible(), "Portrait viewer did not open at " + width + "px");
+        const enlarged = viewer.getByRole("img");
+        const zoom = await enlarged.boundingBox();
+        expected(!!zoom && !!original && zoom.width > original.width, "Portrait did not enlarge at " + width + "px");
+        expected(!!zoom && zoom.x >= 0 && zoom.y >= 0 && zoom.x + zoom.width <= width + 1, "Enlarged portrait overflows at " + width + "px");
+        if (width === 1440) await page.keyboard.press("Escape");
+        else await viewer.getByRole("button", { name: "Fermer" }).click();
+        expected(!(await viewer.isVisible()), "Portrait viewer did not close");
+        expected(await opener.evaluate(element => document.activeElement === element), "Focus did not return to portrait");
+      }
     }
   }
   const dimensions = await page.evaluate(() => ({

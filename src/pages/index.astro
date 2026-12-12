@@ -27,7 +27,14 @@ const highlights = [
         <p class="eyebrow"><i aria-hidden="true"></i> Lomé, Togo · Cybersécurité</p>
         <h1 id="home-title">Joseph <em>NAKORE.</em></h1>
       </div>
-      <img class="portrait" src={base + "portrait-joseph-nakore.jpg"} alt="Portrait de Joseph NAKORE" width="1026" height="1280" fetchpriority="high" decoding="async" />
+      <a class="portrait-link" href={base + "portrait-joseph-nakore.jpg"} aria-label="Agrandir le portrait de Joseph NAKORE" data-portrait-trigger>
+        <img class="portrait" src={base + "portrait-joseph-nakore.jpg"} alt="Portrait de Joseph NAKORE" width="1026" height="1280" fetchpriority="high" decoding="async" />
+        <span class="portrait-zoom" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5M8 10.5h5m-2.5-2.5v5" />
+          </svg>
+        </span>
+      </a>
       <div class="hero-copy">
         <p class="intro">Étudiant en cybersécurité à IPNET. Je construis des labs pour comprendre les attaques, lire les alertes et vérifier ce que les défenses détectent.</p>
         <a class="button" href="#projects">Découvrir mes projets</a>
@@ -88,8 +95,34 @@ const highlights = [
       </div>
       <a class="button" href={base + "contact/"}>Me contacter</a>
     </section>
+    <dialog class="portrait-dialog" id="portrait-dialog" aria-label="Portrait en grand de Joseph NAKORE">
+      <div class="portrait-panel">
+        <form method="dialog" class="portrait-controls">
+          <button type="submit" class="portrait-close" autofocus>Fermer <span aria-hidden="true">×</span></button>
+        </form>
+        <img class="portrait-full" src={base + "portrait-joseph-nakore.jpg"} alt="Portrait de Joseph NAKORE" width="1026" height="1280" decoding="async" />
+      </div>
+    </dialog>
   </main>
 </CommandLayout>
+
+<script>
+  const opener = document.querySelector<HTMLAnchorElement>("[data-portrait-trigger]");
+  const dialog = document.querySelector<HTMLDialogElement>("#portrait-dialog");
+  if (opener && dialog && typeof dialog.showModal === "function") {
+    opener.setAttribute("aria-haspopup", "dialog");
+    opener.setAttribute("aria-controls", dialog.id);
+    opener.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!dialog.open) dialog.showModal();
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => opener.focus({ preventScroll: true }));
+  }
+</script>
 
 <style>
 .v2{--bg:#101713;--panel:#17221c;--edge:#354940;--ink:#eef6ed;--soft:#baccc1;--mint:#a4f2ca;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif;padding-inline:clamp(1rem,6vw,4.5rem);max-width:74rem;margin:auto}
@@ -104,7 +137,14 @@ h1{font-size:clamp(3.25rem,8vw,7rem);line-height:.98}h1 em{display:block;font-st
 h2{font-size:clamp(1.9rem,4.25vw,3.15rem)}h3{font-size:clamp(1.25rem,2.75vw,1.85rem)}
 p,dd{color:var(--soft);margin:0 0 1rem}.intro{max-width:39ch;margin-block:1.35rem 1.6rem;font-size:1.1rem}
 .v2 .button{display:inline-block;align-self:center;justify-self:start;padding:.65rem .95rem;border-radius:.45rem;background:var(--mint);color:var(--bg);font-weight:750;text-decoration:none}.v2 .button:hover{color:var(--bg);background:#dcffec}
-.portrait{grid-area:portrait;display:block;width:min(100%,18.5rem);height:auto;justify-self:end;border-radius:1rem;border:1px solid var(--edge);background:#122019}
+.portrait-link{grid-area:portrait;position:relative;display:block;justify-self:end;width:min(100%,clamp(14rem,28vw,21rem));cursor:zoom-in;border:1px solid var(--edge);border-radius:1rem;background:#122019}
+.portrait-link:hover{border-color:var(--mint)}.portrait{display:block;width:100%;height:auto;border-radius:inherit}
+.portrait-zoom{position:absolute;right:.5rem;bottom:.5rem;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;border:1px solid #789e8b;background:#101713;color:var(--mint)}.portrait-zoom svg{width:1.25rem}
+.portrait-dialog{position:fixed;inset:0;margin:auto;max-width:calc(100vw - 1.5rem);max-height:calc(100dvh - 1.5rem);padding:0;border:1px solid var(--edge);border-radius:1rem;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.portrait-dialog::backdrop{background:rgba(5,10,7,.84)}
+.portrait-panel{padding:.5rem}.portrait-controls{display:flex;justify-content:flex-end;margin-bottom:.4rem}
+.portrait-close{cursor:pointer;display:flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:.35rem .7rem;border:1px solid var(--edge);border-radius:.45rem;color:var(--ink);background:var(--panel);font:inherit}.portrait-close span{font-size:1.2rem;line-height:1}
+.portrait-full{display:block;width:min(80vw,42rem,calc((100dvh - 5.5rem) * .8));height:auto;max-width:100%;max-height:calc(100dvh - 5.5rem);object-fit:contain;border-radius:.6rem}
 .section{border-top:1px solid var(--edge);padding-block:clamp(2.1rem,5.8vw,4rem);scroll-margin-top:5rem}
 .project-grid,.profile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.1rem,3vw,2.5rem)}
 .project-grid{margin-block:1.25rem}.project{min-width:0;padding:clamp(1.15rem,3vw,1.8rem);background:var(--panel);border:1px solid var(--edge);border-radius:.8rem}.project h3 a{text-decoration:none}.project h3 a:hover{text-decoration:underline}
@@ -113,5 +153,5 @@ p,dd{color:var(--soft);margin:0 0 1rem}.intro{max-width:39ch;margin-block:1.35re
 .more{border-block:1px solid var(--edge);margin-top:1.4rem}.more summary{cursor:pointer;padding:.75rem .1rem;font-weight:700;color:var(--mint)}.more-body{padding:.2rem 0 .75rem}.more-body p:last-child{margin-bottom:0}
 .capabilities{margin:0 0 1rem}.capabilities div{padding:.65rem 0}.capabilities div+div{border-top:1px solid var(--edge)}dt{font-weight:700}dd{margin:0}
 .contact{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap}.contact p{margin:0}
-@media(max-width:660px){.hero{grid-template-columns:minmax(0,1fr) clamp(4.35rem,20vw,5.6rem);grid-template-areas:"heading portrait" "copy copy";column-gap:.7rem;row-gap:1.15rem}.hero-heading{align-self:center}.hero h1{font-size:clamp(2rem,9.4vw,3.75rem)}.portrait{width:100%;border-radius:.65rem}.project-grid,.profile{grid-template-columns:minmax(0,1fr)}.profile{row-gap:1.75rem}.contact .button{margin-top:.25rem}}
+@media(max-width:660px){.hero{grid-template-columns:minmax(0,1fr) clamp(5.1rem,25vw,8.1rem);grid-template-areas:"heading portrait" "copy copy";column-gap:.7rem;row-gap:1.15rem}.hero-heading{align-self:center}.hero h1{font-size:clamp(2rem,9.4vw,3.75rem)}.portrait-link{width:100%;border-radius:.65rem}.portrait-zoom{width:1.55rem;height:1.55rem;right:.28rem;bottom:.28rem}.portrait-zoom svg{width:1rem}.project-grid,.profile{grid-template-columns:minmax(0,1fr)}.profile{row-gap:1.75rem}.contact .button{margin-top:.25rem}}
 </style>
