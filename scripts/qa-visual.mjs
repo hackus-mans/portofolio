@@ -28,6 +28,14 @@ const visit = async (page, route, width, options = {}) => {
   expected(await page.locator("#main-content").count() === 1, route + ": missing main landmark");
   expected(await page.locator(".ed-header").count() === 1, route + ": missing global header");
   expected(await page.locator(".ed-footer").count() === 1, route + ": missing footer");
+  if (route === "") {
+    const portrait = page.getByRole("img", { name: "Portrait de Joseph NAKORE" });
+    expected(await portrait.count() === 1, "Missing homepage portrait");
+    if (await portrait.count() === 1) {
+      expected(await portrait.isVisible(), "Portrait hidden at " + width + "px");
+      expected(await portrait.evaluate(img => img.complete && img.naturalWidth === 1026), "Homepage portrait did not load");
+    }
+  }
   const dimensions = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth
