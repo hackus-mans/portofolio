@@ -12,8 +12,8 @@ export const site = {
   ],
   proof: [
     { value: "1er Prix", label: "JPOPE 2026", detail: "HoneyShield" },
-    { value: "Top 1 ×2", label: "CTF", detail: "Résultats déclarés" },
-    { value: "Top 3", label: "Cyberbattle", detail: "IPNET" },
+    { value: "1re place", label: "TCC Hack & Defend", detail: "Cyber_Dr0p" },
+    { value: "3e place", label: "IPNET CyberBattle", detail: "Cyber_Rangers" },
     { value: "2024—2027", label: "Licence pro", detail: "Cybersécurité" }
   ],
   capabilities: [
@@ -54,7 +54,7 @@ export const site = {
     {
       index:"05",slug:"labs-ctf",name:"Labs & CTF",type:"OFFENSIVE SECURITY / PRACTICE",
       summary:"Pratique continue sur plateformes d'entraînement, méthodologie d'énumération, validation et documentation.",
-      outcome:"Top 1 ×2 · Top 3",status:"En cours",
+      outcome:"Une victoire et un podium en équipe",status:"En cours",
       tags:["Hack The Box","TryHackMe","Web","Linux","CTF"],
       href:"projects/labs-ctf/"
     }

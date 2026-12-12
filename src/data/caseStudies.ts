@@ -124,7 +124,7 @@ export const cases:Record<string,CaseStudy>={
     ],
     engineering:["Faire un bilan après chaque laboratoire et conserver les fausses pistes utiles.","Relier les techniques offensives aux journaux et mesures défensives.","Respecter le périmètre d'autorisation de toutes les plateformes."],
     validation:["Publier des writeups de machines retirées ou des exercices autorisant la divulgation.","Vérifier que les chiffres de compétitions soient accompagnés de sources publiables."],
-    result:"Pratique continue et classement Top 1 ×2 en CTF, Top 3 au Cyberbattle IPNET tels que présentés par l'auteur.",
+    result:"En 2026, l’équipe Cyber_Dr0p a remporté le TCC Hack & Defend. L’équipe Cyber_Rangers a terminé troisième à l’IPNET CyberBattle.",
     caveat:"Les classements et volumes de labs sont des éléments déclaratifs tant que les justificatifs correspondants ne sont pas ajoutés.",
     next:["Publier davantage de comptes rendus reproductibles.","Formaliser une grille de progression par domaine.","Ajouter l'analyse défensive à chaque writeup."]
   }
