@@ -1,0 +1,6 @@
+{
+  "intro": "Étudiant en cybersécurité à IPNET. Je construis des labs pour comprendre les attaques, lire les alertes et vérifier ce que les défenses détectent.",
+  "honeyshield": "Un honeypot Cowrie pour observer les activités suspectes dans un environnement contrôlé.",
+  "cybermind": "Un lab Wazuh et Suricata pour relier les alertes réseau aux événements de postes Linux et Windows.",
+  "contact": "Pour un stage, une collaboration ou un échange sur un lab."
+}

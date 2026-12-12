@@ -1,20 +1,21 @@
 ---
 import CommandLayout from "../layouts/CommandLayout.astro";
 import { site } from "../config";
+import homeCopy from "../data/portfolio-admin.json";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "") + "/";
 const highlights = [
   {
     title: "HoneyShield",
     type: "Honeypot · projet d’équipe",
-    description: "Un honeypot Cowrie pour observer les activités suspectes dans un environnement contrôlé.",
+    description: homeCopy.honeyshield,
     proof: "1er prix JPOPE 2026 · Réseaux et cybersécurité",
     slug: "honeyshield",
   },
   {
     title: "CyberMind X",
     type: "Mini-SOC · lab personnel",
-    description: "Un lab Wazuh et Suricata pour relier les alertes réseau aux événements de postes Linux et Windows.",
+    description: homeCopy.cybermind,
     proof: "Environnement de test",
     slug: "cybermind-x",
   },
@@ -36,7 +37,7 @@ const highlights = [
         </span>
       </a>
       <div class="hero-copy">
-        <p class="intro">Étudiant en cybersécurité à IPNET. Je construis des labs pour comprendre les attaques, lire les alertes et vérifier ce que les défenses détectent.</p>
+        <p class="intro">{homeCopy.intro}</p>
         <a class="button" href="#projects">Découvrir mes projets</a>
       </div>
     </section>
@@ -91,7 +92,7 @@ const highlights = [
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Contact</h2>
-        <p>Pour un stage, une collaboration ou un échange sur un lab.</p>
+        <p>{homeCopy.contact}</p>
       </div>
       <a class="button" href={base + "contact/"}>Me contacter</a>
     </section>
